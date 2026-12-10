@@ -41,6 +41,15 @@ app.get('/explore', (req, res) => res.sendFile(path.join(pub, 'editor.html')));
 const server = http.createServer(app);
 io = attachRealtime(server);
 
+server.on('error', err => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\nPort ${config.PORT} is already in use.`);
+    console.error('Vibenite is probably already running in another window: close it and try again.');
+    console.error('Or use another port: in Command Prompt run  set PORT=3001  then  start.bat\n');
+  } else console.error(err);
+  process.exit(1);
+});
+
 mapdata.start().finally(() => {
   server.listen(config.PORT, () => {
     console.log(`\nVibenite Drop Maps is running:`);
