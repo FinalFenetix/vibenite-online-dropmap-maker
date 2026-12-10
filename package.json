@@ -1,0 +1,21 @@
+{
+  "name": "vibenite-dropmap-maker",
+  "version": "1.0.0",
+  "description": "Collaborative Fortnite drop map, loot path and spawn planner",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "leaflet": "1.9",
+    "leaflet.heat": "^0.2.0",
+    "socket.io": "^4.8.4"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Drop Map · Vibenite</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/editor.css">
+</head>
+<body class="editor">
+  <header class="topbar">
+    <a class="logo" href="/" data-tip="Back to my maps"><span class="mark">V</span></a>
+    <button class="btn ghost icon" id="sidebarToggle" data-tip="Toggle sidebar ( \ )">⋮⋮</button>
+    <div class="titlebox">
+      <input id="title" class="title-input" maxlength="80" spellcheck="false" aria-label="Map title">
+      <div class="subtitle"><span id="saveState" class="save-state"></span><span id="roleBadge"></span></div>
+    </div>
+    <span class="spacer"></span>
+    <div id="presence" class="presence"></div>
+    <div class="row" id="topActions"></div>
+    <div id="account"></div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <nav class="side-tabs">
+        <button data-tab="layers" class="on">Map data</button>
+        <button data-tab="drawings">Drawings <span class="count" id="shapeCount">0</span></button>
+        <button data-tab="drops">Drop spots</button>
+      </nav>
+      <div class="side-body" id="tab-layers"></div>
+      <div class="side-body hidden" id="tab-drawings"></div>
+      <div class="side-body hidden" id="tab-drops"></div>
+    </aside>
+
+    <main class="mapwrap" id="mapwrap">
+      <div id="map"></div>
+      <div class="toolrail" id="toolrail"></div>
+      <div class="stylebar" id="stylebar"></div>
+      <div class="hud" id="hud"><span id="coords">—</span></div>
+      <div class="zoombox">
+        <button class="btn icon" id="zoomIn" data-tip="Zoom in (+)">+</button>
+        <button class="btn icon" id="zoomOut" data-tip="Zoom out (−)">−</button>
+        <button class="btn icon" id="zoomFit" data-tip="Fit map (F)"></button>
+      </div>
+      <div class="selinfo hidden" id="selinfo"></div>
+      <div class="banner hidden" id="banner"></div>
+      <div class="chat collapsed" id="chat">
+        <button class="chat-head" id="chatHead"><span>Chat</span><span class="badge-dot hidden" id="chatDot"></span><span class="spacer"></span><span class="chev">▴</span></button>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-form" id="chatForm"><input id="chatInput" maxlength="400" placeholder="Message your squad…  (Enter)" autocomplete="off"></form>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/leaflet.heat/leaflet-heat.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/editor/main.js"></script>
+</body>
+</html>
