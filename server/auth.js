@@ -50,7 +50,8 @@ function createSession(res, userId) {
   const token = crypto.randomBytes(32).toString('base64url');
   const maxAge = SESSION_DAYS * 864e5;
   run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, userId, Date.now() + maxAge);
-  res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: SECURE_COOKIES, maxAge, path: '/' });
+  // secure automatically when served over HTTPS (incl. behind a tunnel/proxy that sets X-Forwarded-Proto)
+  res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: SECURE_COOKIES || !!res.req?.secure, maxAge, path: '/' });
   return token;
 }
 

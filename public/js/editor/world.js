@@ -251,8 +251,13 @@ export function importMarkers() {
       const text = await f.text();
       let markers;
       if (/\.csv$/i.test(f.name)) {
-        // CSV: type,x,y[,label[,notes]] (x/y in map pixels 0-2048)
-        markers = text.split(/\r?\n/).map(l => l.split(',')).filter(c => c.length >= 3 && !isNaN(+c[1])).map(c => ({ type: c[0].trim(), x: +c[1], y: +c[2], label: c[3] || '', notes: c[4] || '' }));
+        // CSV: type,x,y[,label[,notes]] with x/y in map pixels (0-2048).
+        // A header row of "type,wx,wy,..." means in-game world coordinates (cm) instead.
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        const world = /^\s*type\s*,\s*wx\s*,\s*wy/i.test(lines[0] || '');
+        markers = lines.map(l => l.split(',')).filter(c => c.length >= 3 && !isNaN(+c[1]) && c[1].trim() !== '').map(c => ({
+          type: c[0].trim(), ...(world ? { wx: +c[1], wy: +c[2] } : { x: +c[1], y: +c[2] }), label: (c[3] || '').trim(), notes: (c[4] || '').trim(),
+        }));
       } else markers = JSON.parse(text).markers || [];
       if (!markers.length) throw new Error('No markers found in file.');
       if (!await confirmBox('Import spawn data', `Add ${markers.length} markers to the shared ${S.meta?.season?.name || ''} data?`, { okLabel: 'Import' })) return;

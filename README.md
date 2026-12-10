@@ -24,7 +24,7 @@ A collaborative Fortnite drop-map planner for you and your squad. It uses the **
 - Shared by everyone on your site and stored **per season**. Anyone signed in can add markers ("Edit spawn data"). You can move or delete your own; admins can change any.
 - Heatmaps: all loot (weighted), chests, floor loot, ammo, all materials, wood, stone, metal, mobility, healing, services. Radius, blur and saturation are adjustable.
 - **Drop-spot analyser**: ranks every POI by loot, chests, floor loot, ammo, materials, mobility and healing within a radius you choose.
-- Import/export as JSON or CSV (`type,x,y,label,notes`, where x/y are map pixels from 0 to 2048).
+- Import/export as JSON or CSV. The CSV format is `type,x,y,label,notes`, where x/y are map pixels from 0 to 2048. If the first line is the header `type,wx,wy,label,notes`, the coordinates are read as **in-game world coordinates** (cm, as shown in datamining tools like FModel) and converted for you. JSON markers can use `wx`/`wy` the same way.
 
 **Collaboration & sharing**
 - Accounts with a username and password (no email needed).
@@ -36,9 +36,27 @@ A collaborative Fortnite drop-map planner for you and your squad. It uses the **
 
 Press **?** in the editor for all keyboard shortcuts.
 
-## Run it
+## Host it from your PC (free)
 
-Requires **Node.js 22.13+**, which has the built-in SQLite the app uses. No other database or native modules are needed.
+1. Install **Node.js LTS** from https://nodejs.org (any version from 22.13 up).
+2. Download this repo (green **Code** button → *Download ZIP*) and unzip it somewhere permanent, e.g. `Documents\vibenite`.
+3. **Windows:** double-click `start.bat`. **macOS/Linux:** run `./start.sh`.
+   It installs everything on the first run and opens http://localhost:3000.
+4. **Create your account first**: the first account on a new install becomes the admin.
+
+Your maps and spawn data are saved in the `data` folder next to the app. Back that folder up and you've backed up everything.
+
+### Let your friends connect
+
+- **Same Wi-Fi / LAN:** the window shows a `Same Wi-Fi/LAN: http://192.168.x.x:3000` address. Friends on your network can use it straight away. On Windows, allow Node.js through the firewall when asked.
+- **Over the internet, free, no router setup:** install [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/). On Windows that's `winget install --id Cloudflare.cloudflared`. After that, `start.bat` / `start.sh` also opens a tunnel and prints a `https://something.trycloudflare.com` link to send to your friends. It needs no account, but **the link changes every time you restart**.
+- **A link that never changes (also free):** install [Tailscale](https://tailscale.com/download), sign in, then run `tailscale funnel 3000` in a terminal while the app is running. You get a permanent `https://your-pc.your-tailnet.ts.net` address.
+
+The site is only online while your PC is on and the app window is open.
+
+Cookies switch to secure automatically when the site is reached over HTTPS (both tunnels above).
+
+## Run it manually
 
 ```bash
 npm install
@@ -55,16 +73,16 @@ npm start
 | `PORT` | `3000` | HTTP port |
 | `DATA_DIR` | `./data` | Where the SQLite DB and cached map images live. **Must be persistent storage.** |
 | `ADMINS` | | Comma-separated usernames that are always admins |
-| `SECURE_COOKIES` | | Set to `1` when serving over HTTPS |
+| `SECURE_COOKIES` | | Force secure cookies. Normally not needed: HTTPS is detected automatically. |
 | `SEASON_KEY` / `SEASON_NAME` | `infinite-s1` / `Fortnite Infinite: Season 1` | Change both when a new season starts: spawn data is kept per season key, so you get a clean slate and old data stays stored |
 | `MAP_CAL_SCALE`, `MAP_CAL_OX`, `MAP_CAL_OY` | fitted for this season | Calibration from world coordinates to map pixels for POIs, in case a future map shifts |
 
-### Deploy
+### Deploy to a server
 
-It's a single Node process with a SQLite file, so any host with a persistent disk works:
+It's a single Node process with a SQLite file, so it needs a host with a persistent disk. Free cloud tiers (e.g. Render free) wipe the disk on every restart, so use a paid tier or your PC.
 
-- **Docker**: `docker build -t vibenite . && docker run -p 3000:3000 -v vibenite-data:/data -e SECURE_COOKIES=1 vibenite`
-- **Railway / Render / Fly.io**: deploy the repo (or the Dockerfile), attach a volume mounted at `/data`, and set `DATA_DIR=/data` and `SECURE_COOKIES=1`.
+- **Docker**: `docker build -t vibenite . && docker run -p 3000:3000 -v vibenite-data:/data vibenite`
+- **Railway / Render / Fly.io**: deploy the repo (or the Dockerfile), attach a volume mounted at `/data`, and set `DATA_DIR=/data`.
 
 WebSockets must be allowed. They are on the hosts above.
 

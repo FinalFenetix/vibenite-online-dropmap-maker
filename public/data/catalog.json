@@ -1,0 +1,51 @@
+{
+  "groups": [
+    { "id": "loot", "name": "Loot" },
+    { "id": "materials", "name": "Materials" },
+    { "id": "mobility", "name": "Mobility" },
+    { "id": "healing", "name": "Healing" },
+    { "id": "services", "name": "Services & other" }
+  ],
+  "types": [
+    { "id": "chest",       "name": "Chest",          "group": "loot", "color": "#f5c542", "glyph": "chest", "loot": 3, "heat": ["loot", "chests"] },
+    { "id": "rare_chest",  "name": "Rare chest",     "group": "loot", "color": "#b46cff", "glyph": "chest", "loot": 5, "heat": ["loot", "chests"] },
+    { "id": "vault",       "name": "Vault",          "group": "loot", "color": "#ff9f1c", "glyph": "star",  "loot": 8, "heat": ["loot", "chests"] },
+    { "id": "floor_loot",  "name": "Floor loot",     "group": "loot", "color": "#9fd3ff", "glyph": "dot",   "loot": 1, "heat": ["loot", "floor"] },
+    { "id": "ammo_box",    "name": "Ammo box",       "group": "loot", "color": "#8bc34a", "glyph": "ammo",  "loot": 1, "heat": ["loot", "ammo"] },
+    { "id": "llama",       "name": "Llama",          "group": "loot", "color": "#ff6fb5", "glyph": "L",     "loot": 6, "mats": 1, "heat": ["loot"] },
+    { "id": "supply_drop", "name": "Supply drop",    "group": "loot", "color": "#4fc3f7", "glyph": "drop",  "loot": 5, "heat": ["loot"] },
+
+    { "id": "wood",        "name": "Wood farm",      "group": "materials", "color": "#c98a4b", "glyph": "W", "mats": 1, "heat": ["mats", "wood"] },
+    { "id": "stone",       "name": "Stone farm",     "group": "materials", "color": "#b0b7c3", "glyph": "S", "mats": 1, "heat": ["mats", "stone"] },
+    { "id": "metal",       "name": "Metal farm",     "group": "materials", "color": "#7fa7c9", "glyph": "M", "mats": 1, "heat": ["mats", "metal"] },
+
+    { "id": "launch_pad",  "name": "Launch pad",     "group": "mobility", "color": "#00e5a0", "glyph": "up",   "heat": ["mobility"] },
+    { "id": "rift",        "name": "Rift",           "group": "mobility", "color": "#7c4dff", "glyph": "ring", "heat": ["mobility"] },
+    { "id": "zipline",     "name": "Zipline",        "group": "mobility", "color": "#26c6da", "glyph": "line", "heat": ["mobility"] },
+    { "id": "vehicle",     "name": "Vehicle",        "group": "mobility", "color": "#ef5350", "glyph": "car",  "heat": ["mobility"] },
+
+    { "id": "cooler",      "name": "Cooler",         "group": "healing", "color": "#80deea", "glyph": "plus", "heat": ["healing"] },
+    { "id": "forage",      "name": "Forageable",     "group": "healing", "color": "#66bb6a", "glyph": "leaf", "heat": ["healing"] },
+    { "id": "fishing",     "name": "Fishing spot",   "group": "healing", "color": "#42a5f5", "glyph": "fish", "heat": ["healing"] },
+    { "id": "campfire",    "name": "Campfire",       "group": "healing", "color": "#ff7043", "glyph": "fire", "heat": ["healing"] },
+
+    { "id": "vending",     "name": "Vending machine","group": "services", "color": "#ffd54f", "glyph": "V",   "heat": ["services"] },
+    { "id": "upgrade",     "name": "Upgrade bench",  "group": "services", "color": "#ffb300", "glyph": "up2", "heat": ["services"] },
+    { "id": "reboot",      "name": "Reboot van",     "group": "services", "color": "#29b6f6", "glyph": "R",   "heat": ["services"] },
+    { "id": "npc",         "name": "NPC",            "group": "services", "color": "#e0e0e0", "glyph": "npc", "heat": ["services"] },
+    { "id": "quest",       "name": "Quest item",     "group": "services", "color": "#ffee58", "glyph": "Q" }
+  ],
+  "heatmaps": [
+    { "id": "loot",     "name": "All loot (weighted)" },
+    { "id": "chests",   "name": "Chests" },
+    { "id": "floor",    "name": "Floor loot" },
+    { "id": "ammo",     "name": "Ammo" },
+    { "id": "mats",     "name": "All materials" },
+    { "id": "wood",     "name": "Wood" },
+    { "id": "stone",    "name": "Stone" },
+    { "id": "metal",    "name": "Metal" },
+    { "id": "mobility", "name": "Mobility" },
+    { "id": "healing",  "name": "Healing" },
+    { "id": "services", "name": "Services" }
+  ]
+}

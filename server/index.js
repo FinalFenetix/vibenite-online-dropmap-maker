@@ -42,7 +42,13 @@ const server = http.createServer(app);
 io = attachRealtime(server);
 
 mapdata.start().finally(() => {
-  server.listen(config.PORT, () => console.log(`Vibenite Drop Map Maker on http://localhost:${config.PORT}`));
+  server.listen(config.PORT, () => {
+    console.log(`\nVibenite Drop Maps is running:`);
+    console.log(`  This PC:        http://localhost:${config.PORT}`);
+    for (const list of Object.values(require('os').networkInterfaces()))
+      for (const a of list || []) if (a.family === 'IPv4' && !a.internal) console.log(`  Same Wi-Fi/LAN: http://${a.address}:${config.PORT}`);
+    console.log('');
+  });
 });
 
 function shutdown() {

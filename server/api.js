@@ -303,6 +303,8 @@ module.exports = function buildApi(getIo) {
 
   function cleanMarker(m) {
     if (!m || !MARKER_TYPES.has(m.type)) return null;
+    // accept in-game world coordinates (cm, as shown by datamining tools) via wx/wy
+    if (m.wx != null && m.wy != null && Number.isFinite(+m.wx) && Number.isFinite(+m.wy)) [m.x, m.y] = mapdata.worldToPx(+m.wx, +m.wy);
     const x = Number(m.x), y = Number(m.y);
     if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > 2048 || y > 2048) return null;
     return { type: m.type, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, label: M.str(m.label, 60), notes: M.str(m.notes, 300) };
